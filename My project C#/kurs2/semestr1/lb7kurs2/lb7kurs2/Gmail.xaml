@@ -1,0 +1,83 @@
+﻿<Window x:Class="lb7kurs2.Gmail"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lb7kurs2"
+        mc:Ignorable="d"
+        Title="Gmail" Width="450" Height="640" ResizeMode="NoResize">
+    <Window.Resources>
+        <ImageBrush x:Key="BacgroundAnonimCat" ImageSource="Images/anonimcat.png" Stretch="UniformToFill"/>
+        <ImageBrush x:Key="BacgroundClickAnonim" ImageSource="Images/ClickAnonim.png" Stretch="UniformToFill"/>
+        <SolidColorBrush x:Key="CatBackgroundColor" Color="#FBF5F3"/>
+        <SolidColorBrush x:Key="HeadBackgroundBrush" Color="#F5DEB3"/>
+        <Style x:Key="AvatarButton" TargetType="Button">
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                        CornerRadius="20"
+                        Background="{StaticResource BacgroundAnonimCat}"
+                        BorderThickness="0"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background"
+                                Value="{StaticResource BacgroundClickAnonim}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="LinkButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="Auto"/>
+            <Setter Property="Margin" Value="10,0,0,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Foreground" Value="Gray"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="Background" Value="{StaticResource HeadBackgroundBrush}"/>
+        </Style>
+        
+    </Window.Resources>
+    <Grid Background="{StaticResource CatBackgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Select an gmail account:" Grid.Row="0" Style="{StaticResource HeaderTextStyle}"/>
+        <StackPanel Grid.Row="1" >
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <Button Tag="jock@gmail.com" Click="Gmail_Click" Style="{StaticResource AvatarButton}" />
+                <Button Content="jock@gmail.com" Tag="jock@gmail.com" VerticalAlignment="Center" Click="Gmail_Click" Style="{StaticResource LinkButton}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" >
+                <Button Tag="Rok@gmail.com" Click="Gmail_Click" Style="{StaticResource AvatarButton}" />
+                <Button Content="Rok@gmail.com" Tag="Rok@gmail.com" VerticalAlignment="Center" Click="Gmail_Click" Style="{StaticResource LinkButton}"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
