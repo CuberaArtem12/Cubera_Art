@@ -1,0 +1,40 @@
+﻿<Window x:Class="Kursova.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kursova"
+        mc:Ignorable="d"
+        Title="MainWindow" MinHeight="560" MinWidth="1200" WindowState="Maximized" WindowStartupLocation="CenterScreen">
+    <Grid Background="#0F172A">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel x:Name="MenuPanel" LastChildFill="False"
+               Background="{DynamicResource SideBarBackground}">
+
+            <Button DockPanel.Dock="Bottom" Content="Вийти"
+                Style="{StaticResource LogoutButtonStyle}" Click="Logout_Click"/>
+
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,24,15,24">
+                <Image Source="/Images/IconProgram.png" Width="30" Height="30" Margin="0,0,10,0"/>
+                <TextBlock Text="SSW Foundation" VerticalAlignment="Center"
+                       Foreground="{StaticResource  WhiteTextColor}"
+                       FontFamily="{StaticResource TitleFont}"
+                       FontSize="16" FontWeight="Bold"/>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Top">
+                <RadioButton x:Name="CatalogRadio" Content="Каталог" GroupName="Menu"
+                         Style="{StaticResource NavRadioStyle}" Checked="Go_Catalog" />
+                <RadioButton Content="Довідка" GroupName="Menu"
+                         Style="{StaticResource NavRadioStyle}" Checked="Go_Reference" />
+                <RadioButton Content="Користувач" GroupName="Menu"
+                         Style="{StaticResource NavRadioStyle}"  Checked="Go_UserInfo" />
+            </StackPanel>
+        </DockPanel>
+
+        <Frame x:Name="MainFrame" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>

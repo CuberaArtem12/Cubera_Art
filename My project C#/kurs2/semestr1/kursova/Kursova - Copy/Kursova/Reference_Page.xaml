@@ -1,0 +1,80 @@
+﻿<Page x:Class="Kursova.Reference_Page"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Kursova"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Reference_Page">
+
+  <Page.Resources>
+      <Style x:Key="SheetStyle" TargetType="Border">
+          <Setter Property="Background" Value="#F9F9FB"/>
+          <Setter Property="BorderBrush" Value="#27272A"/>
+          <Setter Property="BorderThickness" Value="1,4,1,1"/>
+          <Setter Property="CornerRadius" Value="0"/>
+          <Setter Property="Padding" Value="36,32"/>
+          <Setter Property="MaxWidth" Value="720"/>
+          <Setter Property="HorizontalAlignment" Value="Center"/>
+          <Setter Property="VerticalAlignment" Value="Top"/>
+          <Setter Property="Effect">
+              <Setter.Value>
+                  <DropShadowEffect BlurRadius="4" ShadowDepth="3" Direction="315" Opacity="0.2" Color="#000000"/>
+              </Setter.Value>
+          </Setter>
+      </Style>
+
+      <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
+          <Setter Property="FontFamily" Value="Consolas"/>
+          <Setter Property="Foreground" Value="#18181B"/>
+          <Setter Property="FontSize" Value="22"/>
+          <Setter Property="FontWeight" Value="Bold"/>
+          <Setter Property="HorizontalAlignment" Value="Center"/>
+          <Setter Property="Margin" Value="0,0,0,14"/>
+      </Style>
+
+      <Style x:Key="TopicTitleStyle" TargetType="TextBlock">
+          <Setter Property="FontFamily" Value="Consolas"/>
+          <Setter Property="Foreground" Value="Black"/>
+          <Setter Property="FontSize" Value="16"/>
+          <Setter Property="FontWeight" Value="Bold"/>
+          <Setter Property="Margin" Value="0,18,0,6"/>
+      </Style>
+
+      <Style x:Key="TopicDescriptionStyle" TargetType="TextBlock">
+          <Setter Property="FontFamily" Value="Consolas"/>
+          <Setter Property="Foreground" Value="#27272A"/>
+          <Setter Property="FontSize" Value="14"/>
+          <Setter Property="LineHeight" Value="21"/>
+          <Setter Property="TextWrapping" Value="Wrap"/>
+      </Style>
+  </Page.Resources>
+
+  <Grid Background="{StaticResource BorderBrushDark}">
+          <Border Style="{StaticResource SheetStyle}" Margin="32,28">
+            <ScrollViewer>
+                <StackPanel Margin="0,0,18,0">
+                    <TextBlock Text="Довідка" Style="{StaticResource HeaderTextStyle}"/>
+                    <Border Height="1" Background="#D4D4D8" Margin="0,0,0,16"/>
+
+                    <TextBlock Text="Про програму" Style="{StaticResource TopicTitleStyle}" Margin="0,0,0,6"/>
+                    <TextBlock Style="{StaticResource TopicDescriptionStyle}">Програма призначена для перегляду, обліку та систематизації інформації про аномалії, а також для внесення нових об'єктів до бази даних. Інтерфейс поділено на три основні вкладки: «Каталог», «Довідка» та «Інформація про користувача» детальніше про вкладки далі.</TextBlock>
+
+                    <TextBlock Text="Вкладка Каталог" Style="{StaticResource TopicTitleStyle}"/>
+                    <TextBlock Style="{StaticResource TopicDescriptionStyle}">Головний робочий розділ із переліком усіх зареєстрованих аномалій. Дозволяє шукати об'єкти за кодом або назвою, фільтрувати їх за класом, станом і роком виявлення, переглядати повне досьє, а також додавати, редагувати й видаляти записи.</TextBlock>
+
+                    <TextBlock Text="Вкладка Довідка" Style="{StaticResource TopicTitleStyle}"/>
+                    <TextBlock Style="{StaticResource TopicDescriptionStyle}">Поточний інформаційний розділ із коротким описом призначення системи, структури інтерфейсу та основних можливостей роботи з базою даних.</TextBlock>
+
+                    <TextBlock Text="Вкладка Інформація про користувача" Style="{StaticResource TopicTitleStyle}"/>
+                    <TextBlock Style="{StaticResource TopicDescriptionStyle}">Службова картка поточного співробітника, де відображаються повне ім'я, ідентифікатор жетона, посада, закріплена зона (Site) та рівень допуску. Від рівня допуску залежать права на перегляд засекречених даних, додавання, редагування й видалення записів у каталозі.</TextBlock>
+
+                    <TextBlock Text="Рівні Небезпеки Аномалій" Style="{StaticResource TopicTitleStyle}"/>
+                    <TextBlock Style="{StaticResource TopicDescriptionStyle}">Залежно від рівня загрози та складності ізоляції всі об'єкти поділяються на три класи: Безпечний (Safe) — добре вивчені аномалії, утримання яких є надійним і передбачуваним; Евклід (Euclid) — об'єкти з недостатньо вивченою або непередбачуваною поведінкою, що потребують посиленого нагляду; Кетер (Keter) — критично небезпечні аномалії, стримування яких вимагає складних заходів, а порушення ізоляції несе катастрофічну загрозу.</TextBlock>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+  </Grid>
+</Page>

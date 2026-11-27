@@ -1,0 +1,207 @@
+﻿<Window x:Class="lb9kurs2.RegisForm"
+        x:Name="RegisWin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lb9kurs2"
+        mc:Ignorable="d"
+        Title="RegisForm" Height="470" Width="440"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" >
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#1E3A8A" Offset="0.0"/>
+            <GradientStop Color="#0284C7" Offset="0.55"/>
+            <GradientStop Color="#38BDF8" Offset="1.0"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="CardBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#1E293B"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#64748B"/>
+        <SolidColorBrush x:Key="InputBorder" Color="#CBD5E1"/>
+        <SolidColorBrush x:Key="InputFocusBorder" Color="#0284C7"/>
+        <SolidColorBrush x:Key="ErrorRed" Color="#DC2626"/>
+
+        <SolidColorBrush x:Key="PrimaryBlue" Color="#0284C7"/>
+        <SolidColorBrush x:Key="PrimaryBlueHover" Color="#0369A1"/>
+        <SolidColorBrush x:Key="CancelGray" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="CancelGrayHover" Color="#64748B"/>
+
+        <Style TargetType="TextBlock" x:Key="FieldLabelStyle">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="ErrorTextStyle">
+            <Setter Property="Foreground" Value="{StaticResource ErrorRed}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Margin" Value="0,3,0,8"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InputBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Validation.ErrorTemplate" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                  Margin="{TemplateBinding Padding}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource InputFocusBorder}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="ActionBtnBase" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SaveButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionBtnBase}">
+            <Setter Property="Background" Value="{StaticResource PrimaryBlue}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryBlueHover}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CancelButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionBtnBase}">
+            <Setter Property="Background" Value="{StaticResource CancelGray}"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource CancelGrayHover}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{StaticResource CardBackground}" 
+            CornerRadius="10" 
+            Margin="20" 
+            Padding="24">
+        <Border.Effect>
+            <DropShadowEffect Color="#0F172A" Opacity="0.25" BlurRadius="18" ShadowDepth="4"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,18">
+                <TextBlock Text="КАРТКА СТУДЕНТА" 
+                           FontSize="18" 
+                           FontWeight="Bold" 
+                           Foreground="{StaticResource TextPrimary}"/>
+                <TextBlock Text="Вкажіть персональні дані студента" 
+                           FontSize="12" 
+                           Foreground="{StaticResource TextSecondary}" 
+                           Margin="0,3,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1">
+
+                <TextBlock Text="Прізвище" Style="{StaticResource FieldLabelStyle}"/>
+                <TextBox x:Name="SurNameTextBox"
+                         Text="{Binding CurStudent.SurName, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Ім'я" Style="{StaticResource FieldLabelStyle}"/>
+                <TextBox x:Name="NameTextBox"
+                         Text="{Binding CurStudent.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="14"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Вік (16–100)" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox x:Name="AgeTextBox" Text="{Binding CurStudent.Age, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Стать" Style="{StaticResource FieldLabelStyle}"/>
+                        <ComboBox x:Name="GenderComboBox"
+                                  SelectedValuePath="Content"
+                                  SelectedValue="{Binding CurStudent.Gender, UpdateSourceTrigger=PropertyChanged}">
+                            <ComboBoxItem Content="Чоловіча"/>
+                            <ComboBoxItem Content="Жіноча"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="115"/>
+                    <ColumnDefinition Width="130"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="CancelButton"
+                        Grid.Column="1"
+                        Content="Скасувати"
+                        IsCancel="True"
+                        Style="{StaticResource CancelButtonStyle}"/>
+
+                <Button x:Name="SaveButton"
+                        Grid.Column="2"
+                        Content="Зберегти"
+                        IsDefault="True"
+                        Command="{Binding SaveCommand}"
+                        CommandParameter="{Binding ElementName=RegisWin}"
+                        Style="{StaticResource SaveButtonStyle}" Height="NaN" Click="SaveButton_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
