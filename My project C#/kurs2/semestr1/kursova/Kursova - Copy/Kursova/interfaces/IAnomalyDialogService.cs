@@ -9,7 +9,6 @@ namespace Kursova.interfaces
 {
     public interface IAnomalyDialogService
     {
-        bool ShowConfirmation(string message);
         bool OpenWindowRegistForm(Anomaly сloneAnomaly,List<Anomaly> anomalies,Anomaly? origsnal);
 
     }

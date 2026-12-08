@@ -92,7 +92,7 @@
     </Window.Resources>
     <Grid Background="{StaticResource TacticalBgBrush}">
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="260">
-            <Image Source="\Images\IconProgram.png" Style="{StaticResource imgStyle}"/>
+            <Image Source="\Images\IconProgram.png" Width="200" Height="150" Style="{StaticResource imgStyle}"/>
             <TextBlock Text="Input login:" Style="{StaticResource InputLabelStyle}"/>
             <TextBox Text="{Binding LoginText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource inputboxstyle}"/>
             <TextBlock Text="Input password:" Style="{StaticResource InputLabelStyle}"/>

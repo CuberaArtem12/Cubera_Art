@@ -8,10 +8,10 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="Page_Catalog">
     <Page.Resources>
-        <SolidColorBrush x:Key="PaperBrush" Color="#EFE3C8"/>
-        <SolidColorBrush x:Key="PaperBorderBrush" Color="#CBBF9F"/>
-        <SolidColorBrush x:Key="InkBrush" Color="#2B2418"/>
-        <SolidColorBrush x:Key="InkMutedBrush" Color="#6B5D45"/>
+        <SolidColorBrush x:Key="PaperBrush" Color="#D4C7AE"/>
+        <SolidColorBrush x:Key="PaperBorderBrush" Color="#A69980"/>
+        <SolidColorBrush x:Key="InkBrush" Color="#241E14"/>
+        <SolidColorBrush x:Key="InkMutedBrush" Color="#574B38"/>
 
         <Style x:Key="DangerToolButton" TargetType="Button" BasedOn="{StaticResource ToolButton}">
             <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
@@ -52,8 +52,7 @@
         </Style>
 
         <Style x:Key="AnomalyItemStyle" TargetType="ListBoxItem">
-            <Setter Property="Margin" Value="0,0,0,4"/>
-            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
             <Setter Property="Foreground" Value="{StaticResource WhiteTextColor}"/>
             <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -82,6 +81,14 @@
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
+
+        <Style x:Key="DividerStyle" TargetType="Border">
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Margin" Value="0,14"/>
+            <Setter Property="Background" Value="{StaticResource InkBrush}"/>
+            <Setter Property="Opacity" Value="0.28"/>
+        </Style>
+
         <Style x:Key="SelectAnomalyHintStyle" TargetType="TextBlock">
             <Setter Property="Visibility" Value="Collapsed"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
@@ -130,27 +137,17 @@
         <Border Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,10" Padding="12,0"
                 Background="{StaticResource BorderBrushDark}" CornerRadius="8">
             <DockPanel VerticalAlignment="Center">
-
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Content="+ Додати" Style="{StaticResource BlueButton}" Command="{Binding AddCommand}"/>
                     <Button Content="Редагувати" Style="{StaticResource ToolButton}" Command="{Binding EditCommand}"/>
                     <Button Content="Видалити" Style="{StaticResource DangerToolButton}" Command="{Binding RemoveCommand}"/>
                 </StackPanel>
 
-                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Width="192">
-                    <Image Source="/Images/IconProgram.png" Width="30" Height="30" Margin="0,0,10,0"/>
-                    <TextBlock Text="Каталог Аномалій" VerticalAlignment="Center"
-                               Foreground="{StaticResource WhiteTextColor}"
-                               FontFamily="{StaticResource TitleFont}"
-                               FontSize="16" FontWeight="Bold"/>
-                </StackPanel>
                 <Grid Margin="10,0,15,0" Width="260" HorizontalAlignment="Right">
-                    <TextBox x:Name="SearchBox"
-                 Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                 Style="{StaticResource SearchBoxStyle}"/>
+                    <TextBox x:Name="SearchBox" Style="{StaticResource SearchBoxStyle}"
+                             Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                     <TextBlock Text="🔍  Пошук за кодом або назвою" Style="{StaticResource SearchHintStyle}"/>
                 </Grid>
-
             </DockPanel>
         </Border>
 
@@ -158,70 +155,47 @@
                 Background="{StaticResource BorderBrushDark}" CornerRadius="8">
             <DockPanel VerticalAlignment="Center">
                 <StackPanel DockPanel.Dock="Left" Margin="10,5" Orientation="Horizontal" VerticalAlignment="Center">
-                    <ComboBox Width="50" Height="30" SelectedIndex="0"
-                     VerticalContentAlignment="Center"
-                     SelectedValuePath="Content"
-                     SelectedValue="{Binding SortMode}">
+                    <ComboBox Width="50" Height="30" SelectedIndex="0" VerticalContentAlignment="Center"
+                              SelectedValuePath="Content" SelectedValue="{Binding SortMode}">
                         <ComboBoxItem Content="▲"/>
                         <ComboBoxItem Content="▼"/>
                     </ComboBox>
-
                 </StackPanel>
-                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Фільтри:"
-                               Foreground="{StaticResource SecondaryTextBrush}"
-                               FontFamily="{StaticResource MainFont}"
-                               FontSize="13"
-                               VerticalAlignment="Center"
-                               Margin="0,0,10,0"/>
 
-                    <ComboBox Width="125" Height="30" Margin="0,0,8,0"
-                              SelectedIndex="0"
-                              VerticalContentAlignment="Center"
-                              SelectedValuePath="Content"
-                              SelectedValue="{Binding FilterClass}">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Фільтри:" FontSize="13" VerticalAlignment="Center" Margin="0,0,10,0"
+                               Foreground="{StaticResource SecondaryTextBrush}" FontFamily="{StaticResource MainFont}"/>
+
+                    <ComboBox Width="125" Height="30" Margin="0,0,8,0" SelectedIndex="0"
+                              VerticalContentAlignment="Center" SelectedValuePath="Content" SelectedValue="{Binding FilterClass}">
                         <ComboBoxItem Content="Усі класи"/>
                         <ComboBoxItem Content="Safe"/>
                         <ComboBoxItem Content="Euclid"/>
                         <ComboBoxItem Content="Keter"/>
                     </ComboBox>
 
-                    <ComboBox Width="135" Height="30" Margin="0,0,8,0"
-                              SelectedIndex="0"
-                              VerticalContentAlignment="Center"
-                              SelectedValuePath="Content"
-                              SelectedValue="{Binding FilterStatus}">
+                    <ComboBox Width="135" Height="30" Margin="0,0,8,0" SelectedIndex="0"
+                              VerticalContentAlignment="Center" SelectedValuePath="Content" SelectedValue="{Binding FilterStatus}">
                         <ComboBoxItem Content="Усі статуси"/>
                         <ComboBoxItem Content="Активна"/>
                         <ComboBoxItem Content="На утриманні"/>
                         <ComboBoxItem Content="Нейтралізована"/>
                     </ComboBox>
 
-                    <ComboBox Width="110" Height="30"
-                              VerticalContentAlignment="Center"
-                              ItemsSource="{Binding YearsAnomaly}"
-                              SelectedItem="{Binding FilterYear}"
-                              />
+                    <ComboBox Width="110" Height="30" VerticalContentAlignment="Center"
+                              ItemsSource="{Binding YearsAnomaly}" SelectedItem="{Binding FilterYear}"/>
                 </StackPanel>
-
             </DockPanel>
         </Border>
 
-        <Border Grid.Row="2" Grid.Column="0" Padding="8" CornerRadius="8"
-                Background="{StaticResource BorderBrushDark}">
-            <ListBox ItemsSource="{Binding ShowAnomalies}"
-                     SelectedItem="{Binding SelectedAnomaly}"
-                     Background="Transparent"
-                     BorderThickness="0"
-                     HorizontalContentAlignment="Stretch">
+        <Border Grid.Row="2" Grid.Column="0" Padding="8" CornerRadius="8" Background="{StaticResource BorderBrushDark}">
+            <ListBox ItemsSource="{Binding ShowAnomalies}" SelectedItem="{Binding SelectedAnomaly}"
+                     Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch"
+                     ItemContainerStyle="{StaticResource AnomalyItemStyle}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="{StaticResource BorderBrushDark}"
-                                BorderBrush="{StaticResource BorderBrushDark}"
-                                BorderThickness="1"
-                                CornerRadius="6"
-                                Padding="12,10"
-                                Margin="0,0,0,8">
+                        <Border Background="{StaticResource BorderBrushDark}" BorderBrush="{StaticResource BorderBrushDark}"
+                                BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,8">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
@@ -232,43 +206,28 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
-                                <TextBlock Grid.Row="0" Grid.Column="0"
-                                           Text="{Binding Code}"
-                                           FontFamily="{StaticResource TitleFont}"
-                                           FontWeight="Bold"
-                                           FontSize="14"
-                                           Foreground="{StaticResource AccentBrush}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Code}" FontSize="14" FontWeight="Bold"
+                                           FontFamily="{StaticResource TitleFont}" Foreground="{StaticResource AccentBrush}"/>
 
-                                <TextBlock Grid.Row="0" Grid.Column="1"
-                                           Text="{Binding ObjectClass}"
-                                           FontFamily="{StaticResource TitleFont}"
-                                           FontSize="11"
-                                           FontWeight="Bold"
-                                           Foreground="{StaticResource SecondaryTextBrush}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ObjectClass}" FontSize="11" FontWeight="Bold"
+                                           FontFamily="{StaticResource TitleFont}" Foreground="{StaticResource SecondaryTextBrush}"/>
 
-                                <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
-                                           Text="{Binding NameAnomaly}"
-                                           FontFamily="{StaticResource MainFont}"
-                                           FontSize="13"
-                                           Foreground="{StaticResource WhiteTextColor}"
-                                           TextTrimming="CharacterEllipsis"
-                                           Margin="0,4,0,0"/>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding NameAnomaly}"
+                                           FontSize="13" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"
+                                           FontFamily="{StaticResource MainFont}" Foreground="{StaticResource WhiteTextColor}"/>
                             </Grid>
                         </Border>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
         </Border>
+
         <Grid Grid.Row="2" Grid.Column="1">
+            <TextBlock Text="Виберіть аномалію" Style="{StaticResource SelectAnomalyHintStyle}"/>
 
-            <TextBlock Text="Виберіть аномалію"
-               Style="{StaticResource SelectAnomalyHintStyle}"/>
-
-            <Border Style="{StaticResource AnomalyCardStyle}"
-            DataContext="{Binding SelectedAnomaly}">
+            <Border Style="{StaticResource AnomalyCardStyle}" DataContext="{Binding SelectedAnomaly}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="20">
-
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -278,71 +237,70 @@
                             <StackPanel Grid.Column="0">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Об'єкт №: " FontSize="16" FontWeight="Bold" Style="{StaticResource InkText}"/>
-                                    <TextBlock Text="{Binding Code, Mode=OneWay}" FontSize="16" Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
+                                    <TextBlock Text="{Binding Code, Mode=OneWay}" FontSize="16"
+                                               Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                     <TextBlock Text="Клас об'єкта: " FontSize="16" FontWeight="Bold" Style="{StaticResource InkText}"/>
-                                    <TextBlock Text="{Binding ObjectClass}" FontSize="16" Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
+                                    <TextBlock Text="{Binding ObjectClass}" FontSize="16"
+                                               Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
                                 </StackPanel>
 
-                                <Border Margin="0,16,0,0" Padding="10"
-                                    BorderBrush="{StaticResource InkBrush}" BorderThickness="1">
-                                    <StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="Discovered: " FontSize="12" FontWeight="Bold" Style="{StaticResource InkText}"/>
-                                            <TextBlock Text="{Binding DiscoveredDate, Mode=OneWay, StringFormat=dd.MM.yyyy}" FontSize="12" Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
-                                        </StackPanel>
-
-                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                            <TextBlock Text="Location: " FontSize="12" FontWeight="Bold" Style="{StaticResource InkText}"/>
-                                            <TextBlock Text="{Binding Location, Mode=OneWay}" FontSize="12" Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                            <TextBlock Text="Status: " FontSize="12" FontWeight="Bold" Style="{StaticResource InkText}"/>
-                                            <TextBlock Text="{Binding Status, Mode=OneWay}" FontSize="12" Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
-                                        </StackPanel>
+                                <StackPanel Margin="0,16,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Дата виявлення: " FontSize="12" FontWeight="Bold"
+                                                   Style="{StaticResource InkText}"/>
+                                        <TextBlock Text="{Binding DiscoveredDate, Mode=OneWay, StringFormat=dd.MM.yyyy}" FontSize="12"
+                                                   Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
                                     </StackPanel>
-                                </Border>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                        <TextBlock Text="Місце виявлення: " FontSize="12" FontWeight="Bold" 
+                                                   Style="{StaticResource InkText}"/>
+                                        <TextBlock Text="{Binding Location, Mode=OneWay}" FontSize="12"
+                                                   Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                        <TextBlock Text="Статус: " FontSize="12" FontWeight="Bold" Style="{StaticResource InkText}"/>
+                                        <TextBlock Text="{Binding Status, Mode=OneWay}" FontSize="12"
+                                                   Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
 
-                            <Border Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Top"
-                                Padding="6"
-                                BorderBrush="{StaticResource InkBrush}" BorderThickness="1"
-                                Background="#E9DFC5">
-                                <Grid Height="150" Background="#DFD4B8">
-                                    <TextBlock Text="[ ФОТО ВІДСУТНЄ ]"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center"
-                                           FontSize="11"
-                                           Foreground="{StaticResource InkMutedBrush}"
-                                           Style="{StaticResource InkText}"/>
-                                    <Image Source="{Binding Fullimagepath}"
-                                       Stretch="Uniform"/>
+                            <Border Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Top" Padding="6"
+                                    BorderBrush="{StaticResource InkBrush}" BorderThickness="1" Background="#C8BA9F">
+                                <Grid Height="150" Background="#BDB095">
+                                    <TextBlock Text="[ ФОТО ВІДСУТНЄ ]" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               FontSize="11" Foreground="{StaticResource InkMutedBrush}" 
+                                               Style="{StaticResource InkText}"/>
+                                    <Image Source="{Binding ImagePath}" Stretch="Uniform"/>
                                 </Grid>
                             </Border>
                         </Grid>
 
+                        <Border Style="{StaticResource DividerStyle}"/>
+
                         <TextBlock Text="Особливі умови утримання:" FontSize="14" FontWeight="Bold"
-                               Margin="0,18,0,4" Style="{StaticResource InkText}"/>
-                        <TextBlock Text="{Binding ContainmentProcedures, Mode=OneWay}"
-                               FontSize="13" FontStyle="Italic"
-                               Foreground="{StaticResource InkMutedBrush}"
-                               Style="{StaticResource InkText}"/>
+                                   Margin="0,0,0,4" Style="{StaticResource InkText}"/>
+                        <TextBlock Text="{Binding ContainmentProcedures, Mode=OneWay}" FontSize="13" FontStyle="Italic"
+                                   Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
 
-                        <TextBlock Text="Опис:" FontSize="14" FontWeight="Bold"
-                               Margin="0,16,0,4" Style="{StaticResource InkText}"/>
-                        <TextBlock Text="{Binding Description, Mode=OneWay}"
-                               FontSize="13" FontStyle="Italic"
-                               Foreground="{StaticResource InkMutedBrush}"
-                               Style="{StaticResource InkText}"/>
+                        <Border Style="{StaticResource DividerStyle}"/>
 
-                        <Border Height="1" Margin="0,20,0,8" Background="{StaticResource InkBrush}" Opacity="0.4"/>
+                        <TextBlock Text="Опис:" FontSize="14" FontWeight="Bold" Margin="0,0,0,4" Style="{StaticResource InkText}"/>
+                        <TextBlock Text="{Binding Description, Mode=OneWay}" FontSize="13" FontStyle="Italic"
+                                   Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
+
+                        <Border Style="{StaticResource DividerStyle}" Margin="0,18,0,8"/>
+
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="Автор запису: " FontSize="12" FontWeight="Bold" Style="{StaticResource InkText}"/>
-                            <TextBlock Text="{Binding Author, Mode=OneWay}" FontSize="12" Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
+                            <TextBlock Text="{Binding Author, Mode=OneWay}" FontSize="12"
+                                       Foreground="{StaticResource InkMutedBrush}" Style="{StaticResource InkText}"/>
                         </StackPanel>
-
                     </StackPanel>
                 </ScrollViewer>
             </Border>

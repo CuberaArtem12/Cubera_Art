@@ -91,7 +91,7 @@
             <DockPanel Grid.Row="0" LastChildFill="False">
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
                     <Border Width="10" Height="10" CornerRadius="3" Background="#172033" Margin="0,0,8,0"/>
-                    <TextBlock Text="SSW FOUNDATION" Style="{StaticResource CardOrgStyle}"/>
+                    <TextBlock Text="GES FOUNDATION" Style="{StaticResource CardOrgStyle}"/>
                 </StackPanel>
 
                 <TextBlock DockPanel.Dock="Right"

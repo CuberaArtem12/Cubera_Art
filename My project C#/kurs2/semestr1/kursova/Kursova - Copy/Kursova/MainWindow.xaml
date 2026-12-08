@@ -5,10 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Kursova"
         mc:Ignorable="d"
-        Title="MainWindow" MinHeight="560" MinWidth="1200" WindowState="Maximized" WindowStartupLocation="CenterScreen">
+        Title="MainWindow" MinHeight="400" MinWidth="1000" Width="1100" Height="560" MaxHeight="600" MaxWidth="1200" WindowStartupLocation="CenterScreen">
     <Grid Background="#0F172A">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="210"/>
+            <ColumnDefinition Width="190"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -18,9 +18,9 @@
             <Button DockPanel.Dock="Bottom" Content="Вийти"
                 Style="{StaticResource LogoutButtonStyle}" Click="Logout_Click"/>
 
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,24,15,24">
-                <Image Source="/Images/IconProgram.png" Width="30" Height="30" Margin="0,0,10,0"/>
-                <TextBlock Text="SSW Foundation" VerticalAlignment="Center"
+            <StackPanel DockPanel.Dock="Top" Margin="20,24,15,24">
+                <Image Source="/Images/IconProgram.png" Width="100" Height="100" Margin="0,0,10,0"/>
+                <TextBlock Text="GES Foundation" VerticalAlignment="Center" HorizontalAlignment="Center"
                        Foreground="{StaticResource  WhiteTextColor}"
                        FontFamily="{StaticResource TitleFont}"
                        FontSize="16" FontWeight="Bold"/>

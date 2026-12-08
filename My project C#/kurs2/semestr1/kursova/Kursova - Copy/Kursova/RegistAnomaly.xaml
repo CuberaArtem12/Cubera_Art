@@ -6,150 +6,158 @@
         xmlns:local="clr-namespace:Kursova"
         mc:Ignorable="d"
         Title="AnomalyEditor" Width="660" Height="680" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="{StaticResource BorderBrushDark}">
-    <Grid Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <Window.Resources>
+        <Style x:Key="ImagePickButton" TargetType="Button" BasedOn="{StaticResource ToolButton}">
+            <Setter Property="Visibility" Value="Visible"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Width" Value="170"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="10,0"/> 
+        </Style>
+    </Window.Resources>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,14">
-            <TextBlock Text="КАРТКА ОБ'ЄКТА // ДОСЬЄ АНОМАЛІЇ"
+    <Grid Margin="16">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <StackPanel Margin="0,0,0,14">
+                    <TextBlock Text="КАРТКА ОБ'ЄКТА // ДОСЬЄ АНОМАЛІЇ"
                        Foreground="{StaticResource WhiteTextColor}"
                        FontFamily="{StaticResource TitleFont}"
                        FontSize="16"
                        FontWeight="Bold"/>
-            <TextBlock Text="Заповніть параметри утримання та опис об'єкта для внесення в архів"
+                    <TextBlock Text="Заповніть параметри утримання та опис об'єкта для внесення в архів"
                        Foreground="{StaticResource SecondaryTextBrush}"
                        FontFamily="{StaticResource MainFont}"
                        FontSize="12"
                        Margin="0,3,0,0"/>
-        </StackPanel>
-
-        <Border Grid.Row="1"
-                Background="{StaticResource BorderBrushDark}"
+                </StackPanel>
+                <Border Background="{StaticResource BorderBrushDark}"
                 BorderBrush="{StaticResource BorderBrushDark}"
                 BorderThickness="1"
                 CornerRadius="8"
-                Padding="16" DataContext="{Binding CurAnomaly}">
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel>
+                Padding="16">
 
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="12"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="12"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+                    <StackPanel>
 
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="Шифр об'єкта (напр. A-087)" Style="{StaticResource FieldLabelStyle}"/>
-                            <TextBox Style="{StaticResource DarkTextBoxStyle}" ToolTip="Формат: A-123"
-                 Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Шифр об'єкта (напр. A-087)" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBox Style="{StaticResource DarkTextBoxStyle}" ToolTip="Формат: A-123"
+                                  Text="{Binding CurAnomaly.Code, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Клас небезпеки" Style="{StaticResource FieldLabelStyle}"/>
+                                <ComboBox Height="34"  FontSize="13" VerticalContentAlignment="Center" SelectedValuePath="Content"
+                                      SelectedValue="{Binding CurAnomaly.ObjectClass, UpdateSourceTrigger=PropertyChanged}">
+                                    <ComboBoxItem Content="Safe"/>
+                                    <ComboBoxItem Content="Euclid"/>
+                                    <ComboBoxItem Content="Keter"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Статус" Style="{StaticResource FieldLabelStyle}"/>
+                                <ComboBox Height="34" FontSize="13" VerticalContentAlignment="Center" SelectedValuePath="Content" 
+                                      SelectedValue="{Binding CurAnomaly.Status, UpdateSourceTrigger=PropertyChanged}">
+                                    <ComboBoxItem Content="Активна"/>
+                                    <ComboBoxItem Content="На утриманні"/>
+                                    <ComboBoxItem Content="Нейтралізована"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Margin="0,0,0,12">
+                            <TextBlock Text="Назва аномалії" Style="{StaticResource FieldLabelStyle}"/>
+                            <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                                 Text="{Binding CurAnomaly.NameAnomaly, UpdateSourceTrigger=PropertyChanged}"/>
                         </StackPanel>
 
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Text="Клас небезпеки" Style="{StaticResource FieldLabelStyle}"/>
-                            <ComboBox Height="34"  FontSize="13" VerticalContentAlignment="Center" SelectedValuePath="Content" SelectedValue="{Binding ObjectClass, UpdateSourceTrigger=PropertyChanged}">
-                                <ComboBoxItem Content="Safe"/>
-                                <ComboBoxItem Content="Euclid"/>
-                                <ComboBoxItem Content="Keter"/>
-                            </ComboBox>
-                        </StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="180"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-                        <StackPanel Grid.Column="4">
-                            <TextBlock Text="Статус" Style="{StaticResource FieldLabelStyle}"/>
-                            <ComboBox Height="34" FontSize="13" VerticalContentAlignment="Center" SelectedValuePath="Content"  SelectedValue="{Binding Status, UpdateSourceTrigger=PropertyChanged}">
-                                <ComboBoxItem Content="Активна"/>
-                                <ComboBoxItem Content="На утриманні"/>
-                                <ComboBoxItem Content="Нейтралізована"/>
-                            </ComboBox>
-                        </StackPanel>
-                    </Grid>
-
-                    <StackPanel Margin="0,0,0,12">
-                        <TextBlock Text="Назва аномалії" Style="{StaticResource FieldLabelStyle}"/>
-                        <TextBox Style="{StaticResource DarkTextBoxStyle}"
-                                 Text="{Binding NameAnomaly, UpdateSourceTrigger=PropertyChanged}"/>
-                    </StackPanel>
-
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="180"/>
-                            <ColumnDefinition Width="12"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="Дата виявлення" Style="{StaticResource FieldLabelStyle}"/>
-                            <DatePicker x:Name="DiscoveredPicker"
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Дата виявлення" Style="{StaticResource FieldLabelStyle}"/>
+                                <DatePicker x:Name="DiscoveredPicker"
                                         Height="34"
                                         FontSize="13"
                                         VerticalContentAlignment="Center"
-                                        SelectedDate="{Binding DiscoveredDate}"/>
+                                        SelectedDate="{Binding CurAnomaly.DiscoveredDate}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Локація / Сектор утримання" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                                     Text="{Binding CurAnomaly.Location, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="Автор запису" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBox Style="{StaticResource DarkTextBoxStyle}"
+                                     Text="{Binding CurAnomaly.Author, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <Border Width="96" Height="96" CornerRadius="6" BorderThickness="1"
+                                    BorderBrush="{StaticResource HoverBrush}"  Background="Transparent">
+                                    <Image Source="{Binding CurAnomaly.ImagePath}" Stretch="UniformToFill"/>
+                                </Border>
+                                <Button Style="{StaticResource ImagePickButton}" Content="Обрати зображення" 
+                                    Command="{Binding SelecteImageCommand}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Margin="0,0,0,12">
+                            <TextBlock Text="Особливі умови утримання" Style="{StaticResource FieldLabelStyle}"/>
+                            <TextBox Height="90" Style="{StaticResource MultilineTextBoxStyle}"
+                                 Text="{Binding CurAnomaly.ContainmentProcedures, UpdateSourceTrigger=PropertyChanged}"/>
                         </StackPanel>
 
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Text="Локація / Сектор утримання" Style="{StaticResource FieldLabelStyle}"/>
-                            <TextBox Style="{StaticResource DarkTextBoxStyle}"
-                                     Text="{Binding Location, UpdateSourceTrigger=PropertyChanged}"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <Grid Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="12"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="Автор запису" Style="{StaticResource FieldLabelStyle}"/>
-                            <TextBox Style="{StaticResource DarkTextBoxStyle}"
-                                     Text="{Binding Author, UpdateSourceTrigger=PropertyChanged}"/>
-                        </StackPanel>
-
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Text="Назва файлу фото (напр. a087.png)" Style="{StaticResource FieldLabelStyle}"/>
-                            <TextBox Style="{StaticResource DarkTextBoxStyle}"
-                                     Text="{Binding ImagePath,  Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <StackPanel Margin="0,0,0,12">
-                        <TextBlock Text="Особливі умови утримання" Style="{StaticResource FieldLabelStyle}"/>
-                        <TextBox Height="90"
+                        <StackPanel>
+                            <TextBlock Text="Опис аномалії" Style="{StaticResource FieldLabelStyle}"/>
+                            <TextBox Height="115"
                                  Style="{StaticResource MultilineTextBoxStyle}"
-                                 Text="{Binding ContainmentProcedures, UpdateSourceTrigger=PropertyChanged}"/>
+                                 Text="{Binding CurAnomaly.Description,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
                     </StackPanel>
+                </Border>
 
-                    <StackPanel>
-                        <TextBlock Text="Опис аномалії" Style="{StaticResource FieldLabelStyle}"/>
-                        <TextBox Height="115"
-                                 Style="{StaticResource MultilineTextBoxStyle}"
-                                 Text="{Binding Description,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                    </StackPanel>
-
-                </StackPanel>
-            </ScrollViewer>
-        </Border>
-
-        <StackPanel Grid.Row="2"
-                    Orientation="Horizontal"
+                <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Margin="0,14,0,0">
-            <Button Content="Скасувати"
+                    <Button Content="Скасувати"
                     IsCancel="True"
                     Margin="0,0,10,0"
                     Style="{StaticResource ToolButton}"
                     Command="{Binding CancelCommand}"/>
-            <Button Content="Зберегти досьє"
+                    <Button Content="Зберегти досьє"
                     IsDefault="True"
                     Style="{StaticResource BlueButton}"
                     Command="{Binding SaveCommand}"
                     Click="Save_Click"/>
-        </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Window>

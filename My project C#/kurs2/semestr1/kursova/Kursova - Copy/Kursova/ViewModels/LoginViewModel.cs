@@ -9,12 +9,15 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using Kursova.enums;
 
 namespace Kursova.ViewModels
 {
     public class LoginViewModel : INotifyPropertyChanged
     {
+        private readonly IMessageService messageService;
         private readonly IFileService<User> fileService;
+        private readonly ILogService logService;
         public List<User> Users { get; private set; } = new List<User>();
         public User LoginUser { get; set; }
         public string? _loginhText;
@@ -30,8 +33,10 @@ namespace Kursova.ViewModels
             }
         }
   
-        public LoginViewModel(IFileService<User> fileService) {
+        public LoginViewModel(IFileService<User> fileService, IMessageService _messageService, ILogService _logService) {
             this.fileService = fileService;
+            messageService= _messageService;
+            logService = _logService;
             LoadDataAsync();
         }
         public string Validate(string PasswordText)
@@ -48,7 +53,11 @@ namespace Kursova.ViewModels
                 return "Користувача з таким логіном не знайдено";
 
             if (user.Password != PasswordText)
+            {
+                logService.Log($"#{user.BadgeId} | {user.Login}", "Невдала спроба входу: невірний пароль");
                 return "Неправильний пароль";
+            }
+            logService.Log($"#{user.BadgeId} | {user.Login}", "Увійшов у систему");
             LoginUser = user;
             return string.Empty;
         }
@@ -61,7 +70,9 @@ namespace Kursova.ViewModels
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Помилка завантаження користувачів: {ex.Message}");
+                string error = $"Помилка завантаження користувачів: {ex.Message}";
+                messageService.Message(error,"Помилка",MessageMode.OKMode);
+              
             }
         }
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)

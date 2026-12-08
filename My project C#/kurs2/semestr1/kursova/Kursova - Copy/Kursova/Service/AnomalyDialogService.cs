@@ -11,19 +11,20 @@ namespace Kursova.Service
 {
     public class AnomalyDialogService:IAnomalyDialogService
     {
+        private readonly IMessageService messageService;
+
+        public AnomalyDialogService(IMessageService _messageService)
+        {
+            messageService = _messageService;
+        }
         public bool OpenWindowRegistForm(Anomaly CloneAnomaly, List<Anomaly> Anomalies, Anomaly? anomalyedit) {
             var vm = new RegistAnomalyViewModel(CloneAnomaly, Anomalies, anomalyedit);
-            var window = new RegistAnomaly { DataContext = vm };
+            var window = new RegistAnomaly(messageService) { DataContext = vm };
             if (window.ShowDialog() == true)
             {
                 return true;
             }
             return false;
-        }
-       public  bool ShowConfirmation(string message) {
-            var confm= MessageBox.Show(message,
-                   "Підтвердження", MessageBoxButton.YesNo);
-           return (confm == MessageBoxResult.Yes)?true:false;
         }
     }
 }

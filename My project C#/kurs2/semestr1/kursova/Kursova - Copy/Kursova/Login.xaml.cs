@@ -1,5 +1,7 @@
-﻿using Kursova.Model;
+﻿using Kursova.interfaces;
+using Kursova.Model;
 using Kursova.Service;
+using Kursova.enums;
 using Kursova.ViewModels;
 using System.Text;
 using System.Windows;
@@ -20,11 +22,15 @@ namespace Kursova
     /// </summary>
     public partial class Login : Window
     {
+        private readonly IMessageService messageService;
+      
         public Login()
         {
             InitializeComponent();
+            messageService = new MessageService();
             FileService <User> fileService = new FileService<User>("UsersData.json");
-            var viewModel = new LoginViewModel(fileService);
+            LogService logService = new LogService();
+            var viewModel = new LoginViewModel(fileService, messageService, logService);
             DataContext = viewModel;
         }
 
@@ -35,8 +41,7 @@ namespace Kursova
 
             if (!string.IsNullOrEmpty(error))
             {
-                MessageBox.Show(error, "Помилка входу",
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                messageService.Message(error, "Помилка входу", MessageMode.OKMode);
                 return;
             }
             MainWindow window = new MainWindow(vm.LoginUser);

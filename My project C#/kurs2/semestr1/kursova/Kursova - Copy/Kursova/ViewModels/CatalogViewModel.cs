@@ -15,6 +15,7 @@ using Kursova.Service;
 using Kursova.interfaces;
 using Kursova.Command;
 using System.Windows.Navigation;
+using Kursova.enums;
 namespace Kursova.ViewModel
 {
     class CatalogViewModel : INotifyPropertyChanged
@@ -24,7 +25,8 @@ namespace Kursova.ViewModel
         private readonly IFilter filterserv;
         private readonly ISorted sorterserv;
         private readonly IFileService<Anomaly> fileService;
-        private readonly FileService<Anomaly> FileService = new("AnomalyesData.json");
+        private readonly IMessageService messageService;
+        private readonly ILogService logService;
         private Anomaly? _slectedsAnomaly;
         private string? _filterClass = "Усі класи";
         private string? _filterStatus = "Усі статуси";
@@ -98,11 +100,13 @@ namespace Kursova.ViewModel
                 OnPropertyChanged(nameof(SelectedAnomaly));
             }
         }
-        public CatalogViewModel(User user,IAnomalyDialogService _dialogServ,IFilter _filter,ISorted _sorted,IFileService<Anomaly> fileService) {
+        public CatalogViewModel(User user,IAnomalyDialogService _dialogServ,IFilter _filter,ISorted _sorted,IFileService<Anomaly> fileService,IMessageService _messageService,ILogService _logService) {
             curUser=user;
             dialogService = _dialogServ;
             filterserv=_filter;
             sorterserv = _sorted;
+            messageService = _messageService;
+            logService= _logService;
             this.fileService = fileService;
             Load();
             AddCommand = new AsyncRelayCommand(AddAnomaly);
@@ -111,10 +115,12 @@ namespace Kursova.ViewModel
 
         }
         private bool isModeSort => sortMode == "▼";
-        private IEnumerable<Anomaly> GetAccessibleAnomalies()
+        private string GetUserTag() => $"#{curUser.BadgeId} | {curUser.Login}";
+        private List<Anomaly> GetAccessibleAnomalies()
         {
-            return Anomalies.Where(a => curUser.CanView(a));
+            return Anomalies.Where(a => curUser.CanView(a)).ToList();
         }
+        public bool AcessToolButon => curUser.ClearanceLevel > 2;
         private bool CanEditandDelete(object? par) {
             return SelectedAnomaly != null;
         }
@@ -133,21 +139,23 @@ namespace Kursova.ViewModel
                 ShowAnomaliesInPage();
                 SelectedAnomaly = anomaly;
                 await SaveDataAsync();
+                logService.Log(GetUserTag(), $"Додав нову аномалію: {anomaly.Code}");
             }
         }
         public async Task EditAnomaly(object? prameter)
         {
-            if (_slectedsAnomaly is null) return;
+            if (SelectedAnomaly == null) return;
             var anomalyedit = SelectedAnomaly;
-            var CloneAnomaly = _slectedsAnomaly.Clone();
+            var CloneAnomaly = SelectedAnomaly.Clone();
             bool IsShow = dialogService.OpenWindowRegistForm(CloneAnomaly, Anomalies, anomalyedit);
             if (IsShow == true)
             {
 
-                _slectedsAnomaly.CopyFrom(CloneAnomaly);
+                SelectedAnomaly.CopyFrom(CloneAnomaly);
                 UpdateYears();
                 ShowAnomaliesInPage();
                 await SaveDataAsync();
+                logService.Log(GetUserTag(), $"Відредагував аномалію: {CloneAnomaly.Code}");
 
             }
 
@@ -155,7 +163,9 @@ namespace Kursova.ViewModel
         public async Task RemoveAnomaly(object? prameter)
         {
             if (SelectedAnomaly == null) return;
-            var IsRemove = dialogService.ShowConfirmation($"чи справді хочете видалити {SelectedAnomaly.Code}?");
+            string removeAnomalyCode = SelectedAnomaly.Code;
+            string queryremove = $"чи справді хочете видалити {SelectedAnomaly.Code}?";
+            var IsRemove = messageService.Message(queryremove,"Пітвердження", MessageMode.СonfirmMode);
             if (IsRemove == true)
             {
                 Anomalies.Remove(SelectedAnomaly);
@@ -163,6 +173,7 @@ namespace Kursova.ViewModel
                 UpdateYears();
                 ShowAnomaliesInPage();
                 await SaveDataAsync();
+                logService.Log(GetUserTag(), $"Видалив аномалію: {removeAnomalyCode}");
             }
         }
         private async Task  SaveDataAsync()
@@ -173,7 +184,8 @@ namespace Kursova.ViewModel
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Не вдалося зберегти дані: {ex.Message}");
+                logService.Log(GetUserTag(), $"Помилка збереження даних: {ex.Message}");
+                messageService.Message($"Не вдалося зберегти дані: {ex.Message}", "Помилка", MessageMode.OKMode);
             }
         }
         private async void Load() {
@@ -185,7 +197,9 @@ namespace Kursova.ViewModel
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Помилка під час вивантаження даних {ex.Message}");
+                string error = $"Помилка під час вивантаження даних {ex.Message}";
+                logService.Log(GetUserTag(), error);
+                messageService.Message(error,"Помилка", MessageMode.OKMode);
             }
         }
         public void UpdateYears() {

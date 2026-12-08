@@ -22,7 +22,15 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Content Remove="Images\IconProgram.png" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <Content Include="Command\AsyncRelayCommand.cs" />
 	  <Content Include="Command\RelayCommand.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Resource Include="Images\IconProgram.png" />
 	</ItemGroup>
 </Project>

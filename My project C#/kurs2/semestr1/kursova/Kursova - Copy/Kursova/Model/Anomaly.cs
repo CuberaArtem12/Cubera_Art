@@ -22,7 +22,7 @@ namespace Kursova.Model
         private string _status;
         private string _containmentProcedures;
         private string _description;
-        private string _imagePath;
+        private string? _imagePath;
         private string _author;
 
         public Anomaly()
@@ -32,7 +32,7 @@ namespace Kursova.Model
 
         public Anomaly(string code, string nameAnomaly, string objectClass, DateTime discoveredDate,
                        string location,string status, string containmentProcedures, string description,
-                       string imagePath, string author)
+                       string? imagePath, string author)
         {
             _code = code;
             _nameAnomaly = nameAnomaly;
@@ -177,32 +177,10 @@ namespace Kursova.Model
                 {
                     _imagePath = value;
                     OnPropertyChanged(nameof(ImagePath));
-                    OnPropertyChanged(nameof(Fullimagepath));
                 }
             }
         }
-        public string? Fullimagepath
-        {
-            get
-            {
-                if (string.IsNullOrWhiteSpace(ImagePath))
-                {
-                    return null;
-                }
-
-                string path = Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    "Images",
-                    ImagePath.Trim());
-
-                if (!File.Exists(path))
-                {
-                    return null;
-                }
-
-                return path;
-            }
-        }
+       
         public string Author
         {
             get => _author;

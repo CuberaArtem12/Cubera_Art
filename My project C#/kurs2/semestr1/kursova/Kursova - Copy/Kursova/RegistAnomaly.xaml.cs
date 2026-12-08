@@ -1,8 +1,9 @@
-﻿using Kursova.Model;
+﻿using Kursova.interfaces;
+using Kursova.Model;
 using Microsoft.Win32;
-using System.IO;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,7 +15,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-
+using Kursova.enums;
 namespace Kursova
 {
     /// <summary>
@@ -22,11 +23,13 @@ namespace Kursova
     /// </summary>
     public partial class RegistAnomaly : Window
     {
-        public RegistAnomaly()
+        private readonly IMessageService messageService;
+        public RegistAnomaly(IMessageService _messageService)
         {
             InitializeComponent();
             DiscoveredPicker.DisplayDateEnd = DateTime.Today;
             DiscoveredPicker.DisplayDateStart = new DateTime(1834, 1, 1);
+            messageService= _messageService;
         }
 
         private void Save_Click(object sender, RoutedEventArgs e)
@@ -37,7 +40,7 @@ namespace Kursova
 
             if (error != null)
             {
-                MessageBox.Show(error, "Помилка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                messageService.Message(error, "Помилка", MessageMode.OKMode);
                 return; 
             }
 

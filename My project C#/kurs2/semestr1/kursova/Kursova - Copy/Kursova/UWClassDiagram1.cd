@@ -1,27 +1,60 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
-  <Class Name="Kursova.ViewModel.CatalogViewModel" BaseTypeListCollapsed="true">
-    <Position X="8.75" Y="0.5" Width="1.5" />
+  <Class Name="Kursova.UserInfo">
+    <Position X="16.25" Y="6.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>ACEIgEABAACARIECoCAjEAAIgxgECAAAACECAWIAAAA=</HashCode>
-      <FileName>ViewModels\CatalogViewModel.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UserInfo.xaml.cs</FileName>
     </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
+    <Lollipop Position="0.2" />
   </Class>
-  <Class Name="Kursova.ViewModels.LoginViewModel" BaseTypeListCollapsed="true">
-    <Position X="4.5" Y="0.75" Width="1.5" />
+  <Class Name="Kursova.RegistAnomaly">
+    <Position X="14.5" Y="6.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>ACAAACAAAACAAAAAIAAAAAAAggAAAAAAAAAAAAAgAAE=</HashCode>
-      <FileName>ViewModels\LoginViewModel.cs</FileName>
+      <HashCode>AAAAAAAAAAAAABAAAAAAAAAABAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>RegistAnomaly.xaml.cs</FileName>
     </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
+    <Lollipop Position="0.2" />
   </Class>
-  <Class Name="Kursova.RegistAnomalyViewModel">
-    <Position X="6.75" Y="0.75" Width="1.5" />
+  <Class Name="Kursova.Reference_Page">
+    <Position X="9.25" Y="6.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAACAAAAAAAAAAgAAAAAAAAAAAEAgAAAAAAA=</HashCode>
-      <FileName>ViewModels\RegistAnomalyViewModel.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Reference_Page.xaml.cs</FileName>
     </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Kursova.Page_Catalog">
+    <Position X="18" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Page_Catalog.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Kursova.MessageWindow">
+    <Position X="19.75" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAEAEAAAAgAAAAAAAAAAQAAAAAAAAAABAAAAAAA=</HashCode>
+      <FileName>MessageWindow.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Kursova.MainWindow">
+    <Position X="12.75" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAAAAAAAAgAQhAAAAAAAAAAAAAAAAAAAAAEA=</HashCode>
+      <FileName>MainWindow.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Kursova.Login">
+    <Position X="11" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAABAAAAAAAAAAAgAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Login.xaml.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
   </Class>
   <Font Name="Segoe UI" Size="9" />
 </ClassDiagram>

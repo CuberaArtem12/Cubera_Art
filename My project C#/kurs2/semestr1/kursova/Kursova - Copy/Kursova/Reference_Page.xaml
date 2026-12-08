@@ -61,13 +61,13 @@
                     <TextBlock Text="Про програму" Style="{StaticResource TopicTitleStyle}" Margin="0,0,0,6"/>
                     <TextBlock Style="{StaticResource TopicDescriptionStyle}">Програма призначена для перегляду, обліку та систематизації інформації про аномалії, а також для внесення нових об'єктів до бази даних. Інтерфейс поділено на три основні вкладки: «Каталог», «Довідка» та «Інформація про користувача» детальніше про вкладки далі.</TextBlock>
 
-                    <TextBlock Text="Вкладка Каталог" Style="{StaticResource TopicTitleStyle}"/>
+                    <TextBlock Text="Сторінка Каталог" Style="{StaticResource TopicTitleStyle}"/>
                     <TextBlock Style="{StaticResource TopicDescriptionStyle}">Головний робочий розділ із переліком усіх зареєстрованих аномалій. Дозволяє шукати об'єкти за кодом або назвою, фільтрувати їх за класом, станом і роком виявлення, переглядати повне досьє, а також додавати, редагувати й видаляти записи.</TextBlock>
 
-                    <TextBlock Text="Вкладка Довідка" Style="{StaticResource TopicTitleStyle}"/>
+                    <TextBlock Text="Сторінка Довідка" Style="{StaticResource TopicTitleStyle}"/>
                     <TextBlock Style="{StaticResource TopicDescriptionStyle}">Поточний інформаційний розділ із коротким описом призначення системи, структури інтерфейсу та основних можливостей роботи з базою даних.</TextBlock>
 
-                    <TextBlock Text="Вкладка Інформація про користувача" Style="{StaticResource TopicTitleStyle}"/>
+                    <TextBlock Text="Сторінка Інформація про користувача" Style="{StaticResource TopicTitleStyle}"/>
                     <TextBlock Style="{StaticResource TopicDescriptionStyle}">Службова картка поточного співробітника, де відображаються повне ім'я, ідентифікатор жетона, посада, закріплена зона (Site) та рівень допуску. Від рівня допуску залежать права на перегляд засекречених даних, додавання, редагування й видалення записів у каталозі.</TextBlock>
 
                     <TextBlock Text="Рівні Небезпеки Аномалій" Style="{StaticResource TopicTitleStyle}"/>

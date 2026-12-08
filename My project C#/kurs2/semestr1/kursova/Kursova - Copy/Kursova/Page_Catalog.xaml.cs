@@ -28,11 +28,13 @@ namespace Kursova
         {
             InitializeComponent();
             CurUser = user;
-            AnomalyDialogService wPFWindowDialog = new AnomalyDialogService();
+            MessageService messageWindow = new MessageService();
+            AnomalyDialogService wPFWindowDialog = new AnomalyDialogService(messageWindow);
             AnomalyFilter filter= new AnomalyFilter();
             AnomalySorted sorted= new AnomalySorted();
             FileService<Anomaly> fileService = new FileService<Anomaly>("AnomalyesData.json");
-            DataContext = new CatalogViewModel(CurUser, wPFWindowDialog, filter, sorted, fileService);
+            LogService logService=new LogService();
+            DataContext = new CatalogViewModel(CurUser, wPFWindowDialog, filter, sorted, fileService, messageWindow, logService);
         }
 
     }
