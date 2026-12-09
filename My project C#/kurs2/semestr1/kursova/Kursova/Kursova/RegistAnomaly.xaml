@@ -121,7 +121,7 @@
                             <StackPanel Grid.Column="2">
                                 <Border Width="96" Height="96" CornerRadius="6" BorderThickness="1"
                                     BorderBrush="{StaticResource HoverBrush}"  Background="Transparent">
-                                    <Image Source="{Binding CurAnomaly.ImagePath}" Stretch="UniformToFill"/>
+                                    <Image Source="{Binding CurAnomaly.FullPath}" Stretch="UniformToFill"/>
                                 </Border>
                                 <Button Style="{StaticResource ImagePickButton}" Content="Обрати зображення" 
                                     Command="{Binding SelecteImageCommand}"/>

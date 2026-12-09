@@ -276,7 +276,7 @@
                                     <TextBlock Text="[ ФОТО ВІДСУТНЄ ]" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                FontSize="11" Foreground="{StaticResource InkMutedBrush}" 
                                                Style="{StaticResource InkText}"/>
-                                    <Image Source="{Binding ImagePath}" Stretch="Uniform"/>
+                                    <Image Source="{Binding FullPath}" Stretch="Uniform"/>
                                 </Grid>
                             </Border>
                         </Grid>

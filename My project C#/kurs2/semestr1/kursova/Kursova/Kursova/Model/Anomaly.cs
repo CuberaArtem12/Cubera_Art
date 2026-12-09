@@ -1,14 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Xml.Linq;
-using System.IO;
 
 namespace Kursova.Model
 {
@@ -177,10 +178,18 @@ namespace Kursova.Model
                 {
                     _imagePath = value;
                     OnPropertyChanged(nameof(ImagePath));
+                    OnPropertyChanged(nameof(FullPath));
                 }
             }
         }
-       
+        [JsonIgnore]
+        public string? FullPath
+        { get {
+                if (string.IsNullOrWhiteSpace(ImagePath))
+                    return null;
+               return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ImagePath);
+            } 
+        }
         public string Author
         {
             get => _author;

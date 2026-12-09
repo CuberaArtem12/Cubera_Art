@@ -35,7 +35,7 @@ namespace Kursova
             };
             if (dialog.ShowDialog() == true)
             {
-                string imagesDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
+                string imagesDir = Path.Combine(AppContext.BaseDirectory, "Images");
                 Directory.CreateDirectory(imagesDir);
                 string fileName = Path.GetFileName(dialog.FileName);
                 string relativePath = Path.Combine(imagesDir, fileName);
@@ -43,7 +43,7 @@ namespace Kursova
                 {
                     File.Copy(dialog.FileName, relativePath);
                 }
-                CurAnomaly.ImagePath = relativePath;
+                CurAnomaly.ImagePath = Path.Combine("Images", fileName);
             }
         }
 
