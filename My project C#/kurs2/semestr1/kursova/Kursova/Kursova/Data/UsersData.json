@@ -1,0 +1,29 @@
+[
+  {
+    "Login": "reader1",
+    "Password": "1111",
+    "FullName": "Женя Коваленко",
+    "ClearanceLevel": 1,
+    "Position": "Архівіст",
+    "BadgeId": "ID-1001",
+    "Site": "Зона-19"
+  },
+  {
+    "Login": "researcher1",
+    "Password": "2222",
+    "FullName": "Артем Цубера",
+    "ClearanceLevel": 2,
+    "Position": "Дослідник",
+    "BadgeId": "ID-2001",
+    "Site": "Зона-19"
+  },
+  {
+    "Login": "director1",
+    "Password": "3334",
+    "FullName": "Гліб Раманський",
+    "ClearanceLevel": 3,
+    "Position": "Керівник відділу",
+    "BadgeId": "ID-3002",
+    "Site": "Зона-17"
+  }
+]

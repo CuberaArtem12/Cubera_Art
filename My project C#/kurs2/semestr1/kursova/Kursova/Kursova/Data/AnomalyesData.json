@@ -1,0 +1,47 @@
+[
+  {
+    "Code": "A-003",
+    "NameAnomaly": "Тест3",
+    "ObjectClass": "Euclid",
+    "DiscoveredDate": "2026-12-08T00:00:00+02:00",
+    "Location": "Невідомо",
+    "Status": "Нейтралізована",
+    "ContainmentProcedures": "",
+    "Description": "",
+    "Author": "Невідомий автор"
+  },
+  {
+    "Code": "A-002",
+    "NameAnomaly": "Тест2",
+    "ObjectClass": "Euclid",
+    "DiscoveredDate": "2026-12-08T00:00:00+02:00",
+    "Location": "Невідомо",
+    "Status": "На утриманні",
+    "ContainmentProcedures": "",
+    "Description": "",
+    "Author": "Невідомий автор"
+  },
+  {
+    "Code": "A-001",
+    "NameAnomaly": "Тест1",
+    "ObjectClass": "Safe",
+    "DiscoveredDate": "2026-12-08T00:00:00+02:00",
+    "Location": "Невідомо",
+    "Status": "На утриманні",
+    "ContainmentProcedures": "",
+    "Description": "",
+    "Author": "Невідомий автор"
+  },
+  {
+    "Code": "A-000",
+    "NameAnomaly": "живе дерево",
+    "ObjectClass": "Safe",
+    "DiscoveredDate": "1989-07-19T00:00:00",
+    "Location": "Сад енея",
+    "Status": "На утриманні",
+    "ContainmentProcedures": "бубубубу",
+    "Description": "ббубубуббууб",
+    "ImagePath": "C:\\University\\CMOOPLB\\kurs2\\semester1\\Kursova - Copy\\Kursova\\bin\\Debug\\net9.0-windows\\Images\\Tree.png",
+    "Author": "Доктор харікстон"
+  }
+]

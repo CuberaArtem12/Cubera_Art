@@ -26,11 +26,20 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Data\AnomalyesData.json" />
+	  <None Remove="Data\AnomLog.txt" />
+	  <None Remove="Data\UsersData.json" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <Content Include="Command\AsyncRelayCommand.cs" />
 	  <Content Include="Command\RelayCommand.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Resource Include="Data\AnomalyesData.json" />
+	  <Resource Include="Data\AnomLog.txt" />
+	  <Resource Include="Data\UsersData.json" />
 	  <Resource Include="Images\IconProgram.png" />
 	</ItemGroup>
 </Project>
